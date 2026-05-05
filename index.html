@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Reva Lisandrya Permanasari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent-pink: #ffafcc; --soft-white: #ffffff; --text-gray: #4a4a4a; }
+        body, html { margin: 0; padding: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Montserrat', sans-serif; color: var(--text-gray); background: linear-gradient(135deg, var(--accent-pink) 0%, var(--soft-white) 100%); overflow-x: hidden; }
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .floating-heart { position: absolute; opacity: 0.2; animation: float 10s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 0.2; } 90% { opacity: 0.2; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        #start-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--soft-white); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; transition: opacity 1s ease; }
+        .btn-start { padding: 15px 35px; border: 2px solid var(--accent-pink); background: transparent; color: #d8819f; cursor: pointer; border-radius: 50px; font-weight: 600; letter-spacing: 1px; transition: 0.3s; }
+        .container { max-width: 450px; width: 90%; text-align: center; opacity: 0; transform: translateY(20px); transition: all 1s ease; z-index: 1; padding: 40px 0; }
+        .card { background: rgba(255, 255, 255, 0.9); padding: 40px 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); backdrop-filter: blur(10px); }
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #d8819f; margin-bottom: 20px; }
+        .message-text { text-align: left; font-size: 0.9rem; border-top: 1px solid #fce4ec; padding-top: 20px; line-height: 1.7; margin-bottom: 25px; }
+        .yt-container { width: 100%; aspect-ratio: 16/9; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background: #000; }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay">
+        <p style="margin-bottom: 20px; font-weight: 300;">Klik untuk membuka pesan</p>
+        <button class="btn-start" onclick="startApp()">BUKA PESAN</button>
+    </div>
+
+    <div class="heart-bg" id="heart-bg"></div>
+
+    <div class="container" id="main-content">
+        <div class="card">
+            <h1>Dear Reva Lisandrya Permanasari</h1>
+            
+            <div class="message-text">
+                Reva, aku menulis ini karena aku sadar kalau ada beberapa hal yang tidak seharusnya aku simpan sendiri. To be honest, you have this incredible way of making everything feel a little brighter just by being you. <br><br>
+                Selama ini, aku selalu kagum dengan caramu melihat dunia dan bagaimana kamu tetap tulus dalam banyak hal. Tanpa aku sadari, perhatianku pelan-pelan menetap di kamu. I’ve realized that I don't just admire you; I’ve truly fallen for you. <br><br>
+                Aku sayang kamu, Rev. Aku ingin jadi orang yang nggak cuma ada saat kamu senang, tapi juga yang bisa kamu andalkan saat dunia terasa melelahkan. I’d love to have the chance to be more than just a friend to you. Would you give me that chance?"
+            </div>
+
+            <div class="yt-container">
+                <!-- Link Video Tulus - Jatuh Suka yang sudah diverifikasi bisa di-embed -->
+                <iframe width="100%" height="100%" 
+                    src="https://www.youtube.com/embed/5T6vK90L8n8" 
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function createHearts() {
+            const bg = document.getElementById('heart-bg');
+            for(let i=0; i<15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart'; heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                bg.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        function startApp() {
+            const overlay = document.getElementById('start-overlay');
+            const content = document.getElementById('main-content');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#ffafcc', '#ffc8dd', '#ffffff'] });
+            }, 800);
+        }
+    </script>
+</body>
+</html>
